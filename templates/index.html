@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Layout Travel Planner</title>
+    <style>
+        /* Cores */
+        :root {
+            --color-primary: #28a745; /* Verde vibrante */
+            --color-secondary: #007bff; /* Azul oceano */
+            --color-accent: #ffc107; /* Amarelo areia */
+            --color-text-dark: #343a40;
+            --color-text-light: #f8f9fa;
+            --color-background-light: #f8f9fa;
+            --color-background-dark: #343a40;
+            --color-card-background: #ffffff;
+            --color-border: #dee2e6;
+        }
+
+        /* Reset básico e tipografia */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-text-dark);
+            margin-bottom: 0.5em;
+        }
+
+        a {
+            color: var(--color-secondary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout Geral */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-background-dark);
+            color: var(--color-text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-text-light);
+        }
+
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-left: 20px;
+        }
+
+        header nav ul li a {
+            color: var(--color-text-light);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            color: var(--color-text-light);
+            padding: 80px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-text-dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        /* Seções de Conteúdo */
+        .section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .section:nth-child(even) {
+            background-color: var(--color-background-light);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background-color: var(--color-card-background);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        .feature-item p {
+            font-size: 1rem;
+            color: var(--color-text-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-background-dark);
+            color: var(--color-text-light);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        footer .footer-links ul li {
+            margin: 0 10px;
+        }
+
+        footer .footer-links ul li a {
+            color: var(--color-text-light);
+            transition: color 0.3s ease;
+        }
+
+        footer .footer-links ul li a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Formulário de Viagem */
+        .travel-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--color-card-background);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--color-border);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: #218838;
+        }
+
+        /* Loading e Resultados */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--color-card-background);
+            border-radius: 8px;
+            margin-top: 30px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .loading p {
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .results-container {
+            background-color: var(--color-card-background);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .results-container h3 {
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        #itinerary-content {
+            line-height: 1.8;
+            color: var(--color-text-dark);
+        }
+
+        #itinerary-content h4 {
+            color: var(--color-secondary);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        #itinerary-content ul {
+            margin-left: 20px;
+        }
+
+        #itinerary-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            header .container {
+                flex-direction: column;
+            }
+
+            header nav ul {
+                margin-top: 15px;
+            }
+
+            header nav ul li {
+                margin: 0 10px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer .container {
+                flex-direction: column;
+            }
+
+            footer .footer-links ul {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Travel Planner</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Planejar Viagem</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Planeje sua viagem dos sonhos</h1>
+            <p>Crie roteiros personalizados com inteligência artificial, descubra os melhores destinos e tenha uma experiência de viagem inesquecível.</p>
+            <a href="#" class="btn">Começar Planejamento</a>
+        </div>
+    </section>
+
+    <section class="section how-it-works">
+        <div class="container">
+            <h2>Como Funciona</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>1. Escolha seu Destino</h3>
+                    <p>Informe para onde quer viajar, as datas da viagem e suas preferências pessoais. Nossa IA analisará todas as informações para criar algo único.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>2. IA Personalizada</h3>
+                    <p>Nossa inteligência artificial consulta as melhores atrações, restaurantes e experiências, criando um roteiro sob medida para seu perfil.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>3. Roteiro Pronto</h3>
+                    <p>Receba seu roteiro completo com horários, locais, dicas e um checklist personalizado. Compartilhe ou baixe em PDF.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section travel-form">
+        <div class="container">
+            <h2>Planeje sua Viagem</h2>
+            <form id="travelForm" class="travel-form-container">
+                <div class="form-group">
+                    <label for="destination">Destino:</label>
+                    <input type="text" id="destination" name="destination" placeholder="Ex: Paris, França" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration">Duração da viagem (dias):</label>
+                    <input type="number" id="duration" name="duration" min="1" max="30" placeholder="Ex: 7" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="budget">Orçamento aproximado (R$):</label>
+                    <select id="budget" name="budget" required>
+                        <option value="">Selecione...</option>
+                        <option value="economico">Econômico (até R$ 2.000)</option>
+                        <option value="medio">Médio (R$ 2.000 - R$ 5.000)</option>
+                        <option value="alto">Alto (R$ 5.000 - R$ 10.000)</option>
+                        <option value="luxo">Luxo (acima de R$ 10.000)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interests">Interesses (selecione até 3):</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="interests" value="cultura"> Cultura e História</label>
+                        <label><input type="checkbox" name="interests" value="gastronomia"> Gastronomia</label>
+                        <label><input type="checkbox" name="interests" value="aventura"> Aventura</label>
+                        <label><input type="checkbox" name="interests" value="relaxamento"> Relaxamento</label>
+                        <label><input type="checkbox" name="interests" value="vida_noturna"> Vida Noturna</label>
+                        <label><input type="checkbox" name="interests" value="natureza"> Natureza</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Gerar Roteiro com IA</button>
+            </form>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <p>Gerando seu roteiro personalizado... ✈️</p>
+            </div>
+            
+            <div id="results" class="results-container" style="display: none;">
+                <h3>Seu Roteiro Personalizado</h3>
+                <div id="itinerary-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section why-choose-us">
+        <div class="container">
+            <h2>Por que escolher o Travel Planner?</h2>
+            <p>Conveniência, personalização e a melhor experiência de viagem, tudo em um só lugar.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">&copy; 2025 Travel Planner. Todos os direitos reservados.</div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Serviço</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuração da API Gemini
+        const GEMINI_API_KEY = 'AIzaSyBVQ_kjn_PMk1k31vo7pVyceJSOMQlteKA';
+        const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+
+        // Elementos do DOM
+        const form = document.getElementById('travelForm');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const itineraryContent = document.getElementById('itinerary-content');
+
+        // Event listener para o formulário
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const formData = new FormData(form);
+            const destination = formData.get('destination');
+            const duration = formData.get('duration');
+            const budget = formData.get('budget');
+            const interests = formData.getAll('interests');
+
+            // Validar se não mais de 3 interesses foram selecionados
+            if (interests.length > 3) {
+                alert('Por favor, selecione no máximo 3 interesses.');
+                return;
+            }
+
+            // Mostrar loading e esconder resultados anteriores
+            loading.style.display = 'block';
+            results.style.display = 'none';
+
+            try {
+                // Gerar roteiro com IA
+                const itinerary = await generateItinerary(destination, duration, budget, interests);
+                
+                // Exibir resultados
+                displayResults(itinerary);
+                
+            } catch (error) {
+                console.error('Erro ao gerar roteiro:', error);
+                displayError();
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+
+        // Função para gerar roteiro usando Gemini AI
+        async function generateItinerary(destination, duration, budget, interests) {
+            const prompt = `
+Crie um roteiro de viagem detalhado para:
+- Destino: ${destination}
+- Duração: ${duration} dias
+- Orçamento: ${budget}
+- Interesses: ${interests.join(', ')}
+
+Por favor, forneça um roteiro estruturado com:
+1. Resumo da viagem
+2. Roteiro dia a dia com atividades específicas
+3. Recomendações de hospedagem
+4. Sugestões gastronômicas
+5. Dicas importantes
+6. Estimativa de custos
+
+Formate a resposta em HTML usando tags h4, p, ul, li para uma boa apresentação.
+            `;
+
+            const requestBody = {
+                contents: [{
+                    parts: [{
+                        text: prompt
+                    }]
+                }]
+            };
+
+            const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestBody)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erro na API: ${response.status}`);
+            }
+
+            const data = await response.json();
+            
+            if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+                return data.candidates[0].content.parts[0].text;
+            } else {
+                throw new Error('Resposta inválida da API');
+            }
+        }
+
+        // Função para exibir os resultados
+        function displayResults(itinerary) {
+            itineraryContent.innerHTML = itinerary;
+            results.style.display = 'block';
+            
+            // Scroll suave para os resultados
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Função para exibir erro
+        function displayError() {
+            itineraryContent.innerHTML = `
+                <div style="text-align: center; color: #dc3545; padding: 20px;">
+                    <h4>Ops! Algo deu errado 😔</h4>
+                    <p>Não foi possível gerar seu roteiro no momento. Isso pode acontecer por:</p>
+                    <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+                        <li>Problemas temporários com a API</li>
+                        <li>Limite de requisições atingido</li>
+                        <li>Problemas de conectividade</li>
+                    </ul>
+                    <p><strong>Dica:</strong> Tente novamente em alguns minutos ou use um exemplo simulado abaixo.</p>
+                    <button onclick="showSampleItinerary()" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 15px;">
+                        Ver Exemplo de Roteiro
+                    </button>
+                </div>
+            `;
+            results.style.display = 'block';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Função para mostrar roteiro de exemplo
+        function showSampleItinerary() {
+            const sampleItinerary = `
+                <h4>🌟 Roteiro para Paris - 7 dias</h4>
+                <p><strong>Orçamento:</strong> Médio | <strong>Interesses:</strong> Cultura, Gastronomia, História</p>
+                
+                <h4>📅 Dia 1 - Chegada e Primeira Impressão</h4>
+                <ul>
+                    <li><strong>Manhã:</strong> Chegada e check-in no hotel</li>
+                    <li><strong>Tarde:</strong> Passeio pela Île de la Cité - Catedral de Notre-Dame</li>
+                    <li><strong>Noite:</strong> Jantar em bistrot tradicional no Quartier Latin</li>
+                </ul>
+
+                <h4>📅 Dia 2 - Arte e Cultura</h4>
+                <ul>
+                    <li><strong>Manhã:</strong> Museu do Louvre (reserve online!)</li>
+                    <li><strong>Tarde:</strong> Jardins das Tulherias e Place Vendôme</li>
+                    <li><strong>Noite:</strong> Cruzeiro no Rio Sena</li>
+                </ul>
+
+                <h4>📅 Dia 3 - Torre Eiffel e Champs-Élysées</h4>
+                <ul>
+                    <li><strong>Manhã:</strong> Torre Eiffel (suba até o topo!)</li>
+                    <li><strong>Tarde:</strong> Champs-Élysées e Arco do Triunfo</li>
+                    <li><strong>Noite:</strong> Jantar em restaurante com vista para a Torre Eiffel</li>
+                </ul>
+
+                <h4>🏨 Hospedagem Recomendada</h4>
+                <ul>
+                    <li><strong>Econômico:</strong> Hotel des Grands Boulevards</li>
+                    <li><strong>Médio:</strong> Hotel Malte Opera</li>
+                    <li><strong>Luxo:</strong> Le Meurice</li>
+                </ul>
+
+                <h4>🍽️ Gastronomia Imperdível</h4>
+                <ul>
+                    <li><strong>Café da manhã:</strong> Croissant na Du Pain et des Idées</li>
+                    <li><strong>Almoço:</strong> L'As du Fallafel (Marais)</li>
+                    <li><strong>Jantar:</strong> Le Comptoir du Relais</li>
+                    <li><strong>Sobremesa:</strong> Macarons na Ladurée</li>
+                </ul>
+
+                <h4>💡 Dicas Importantes</h4>
+                <ul>
+                    <li>Compre o Paris Museum Pass para economizar</li>
+                    <li>Use o metrô - é rápido e eficiente</li>
+                    <li>Aprenda algumas palavras em francês</li>
+                    <li>Gorjeta de 10% é adequada em restaurantes</li>
+                </ul>
+
+                <h4>💰 Estimativa de Custos (por pessoa)</h4>
+                <ul>
+                    <li><strong>Hospedagem:</strong> R$ 150-400/noite</li>
+                    <li><strong>Alimentação:</strong> R$ 100-200/dia</li>
+                    <li><strong>Transporte:</strong> R$ 30/dia</li>
+                    <li><strong>Atrações:</strong> R$ 200-300 total</li>
+                    <li><strong>Total estimado:</strong> R$ 2.500-4.500</li>
+                </ul>
+            `;
+            
+            itineraryContent.innerHTML = sampleItinerary;
+        }
+
+        // Limitar seleção de checkboxes a 3
+        const checkboxes = document.querySelectorAll('input[name="interests"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const checkedBoxes = document.querySelectorAll('input[name="interests"]:checked');
+                if (checkedBoxes.length > 3) {
+                    this.checked = false;
+                    alert('Você pode selecionar no máximo 3 interesses.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

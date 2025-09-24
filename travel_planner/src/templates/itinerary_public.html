@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro para {{ trip_plan.destination_city }}{% if trip_plan.destination_country %}, {{ trip_plan.destination_country }}{% endif %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'turquoise': '#1AB9C8',
+                        'coral': '#FF6B35',
+                        'sand': '#F5E6CA',
+                        'light-gray': '#F9FAFB',
+                        'emerald': '#2ECC71'
+                    },
+                    fontFamily: {
+                        'heading': ['Poppins', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1AB9C8 0%, #2ECC71 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1AB9C8 0%, #2ECC71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #e5e7eb;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+        
+        /* Prose styles for markdown content */
+        .prose {
+            max-width: none;
+        }
+        
+        .prose h1 {
+            color: #1AB9C8;
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .prose h2 {
+            color: #1AB9C8;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        .prose h3 {
+            color: #FF6B35;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 1.25rem;
+        }
+        
+        .prose h4 {
+            color: #2ECC71;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .prose p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .prose ul, .prose ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .prose li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+        
+        .prose strong {
+            color: #2ECC71;
+            font-weight: 600;
+        }
+        
+        .prose em {
+            font-style: italic;
+            color: #6B7280;
+        }
+        
+        .prose blockquote {
+            border-left: 4px solid #1AB9C8;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body class="bg-light-gray">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-heading font-bold mb-4">
+                🌍 Roteiro para {{ trip_plan.destination_city }}
+                {% if trip_plan.destination_country %}, {{ trip_plan.destination_country }}{% endif %}
+            </h1>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-sm opacity-90 mb-6">
+                <span class="flex items-center">
+                    <i data-lucide="calendar" class="w-4 h-4 mr-1"></i>
+                    {{ trip_plan.arrival_datetime|format_datetime('%d/%m/%Y') }} a {{ trip_plan.departure_datetime|format_datetime('%d/%m/%Y') }}
+                </span>
+                <span class="flex items-center">
+                    <i data-lucide="users" class="w-4 h-4 mr-1"></i>
+                    {{ trip_plan.party_type|translate_party_type }}
+                </span>
+                <span class="flex items-center">
+                    <i data-lucide="dollar-sign" class="w-4 h-4 mr-1"></i>
+                    Orçamento {{ trip_plan.budget_level|translate_budget }}
+                </span>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-2">
+                {% for style in trip_plan.get_styles_list() %}
+                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">
+                    {% if style == 'cultural' %}🏛️ Cultural
+                    {% elif style == 'adventure' %}🏔️ Aventura
+                    {% elif style == 'gastronomic' %}🍽️ Gastronômico
+                    {% elif style == 'relax' %}🧘 Relaxante
+                    {% elif style == 'shopping' %}🛍️ Compras
+                    {% elif style == 'nightlife' %}🌃 Vida Noturna
+                    {% elif style == 'religious' %}⛪ Religioso
+                    {% elif style == 'family' %}👨‍👩‍👧‍👦 Familiar
+                    {% elif style == 'romantic' %}💕 Romântico
+                    {% elif style == 'eco' %}🌿 Ecoturismo
+                    {% else %}{{ style }}
+                    {% endif %}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Print Header (only visible when printing) -->
+    <div class="hidden print:block text-center py-8 border-b-2 border-turquoise">
+        <h1 class="text-2xl font-heading font-bold text-turquoise mb-2">
+            🌍 Roteiro para {{ trip_plan.destination_city }}
+            {% if trip_plan.destination_country %}, {{ trip_plan.destination_country }}{% endif %}
+        </h1>
+        <p class="text-gray-600">
+            {{ trip_plan.arrival_datetime|format_datetime('%d/%m/%Y') }} a {{ trip_plan.departure_datetime|format_datetime('%d/%m/%Y') }} | 
+            {{ trip_plan.party_type|translate_party_type }} | 
+            Orçamento {{ trip_plan.budget_level|translate_budget }}
+        </p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('travel.download_pdf', slug=trip_plan.slug) }}" 
+               class="bg-turquoise text-white px-6 py-3 rounded-lg font-medium flex items-center justify-center hover:bg-opacity-90 transition-colors">
+                <i data-lucide="download" class="w-5 h-5 mr-2"></i>
+                Baixar PDF
+            </a>
+            
+            <button onclick="window.print()" 
+                    class="bg-coral text-white px-6 py-3 rounded-lg font-medium flex items-center justify-center hover:bg-opacity-90 transition-colors">
+                <i data-lucide="printer" class="w-5 h-5 mr-2"></i>
+                Imprimir
+            </button>
+            
+            <a href="{{ url_for('travel.plan_form') }}" 
+               class="border-2 border-turquoise text-turquoise px-6 py-3 rounded-lg font-medium flex items-center justify-center hover:bg-turquoise hover:text-white transition-colors">
+                <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+                Criar Novo Roteiro
+            </a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        {% if trip_plan.itinerary_markdown %}
+        <div class="card p-8 mb-8">
+            <div class="prose prose-lg">
+                {{ trip_plan.itinerary_markdown|markdown|safe }}
+            </div>
+        </div>
+        
+        {% if trip_plan.checklist_markdown %}
+        <div class="page-break"></div>
+        <div class="card p-8">
+            <div class="prose prose-lg">
+                {{ trip_plan.checklist_markdown|markdown|safe }}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <!-- No Itinerary -->
+        <div class="text-center py-16">
+            <div class="card p-12 max-w-2xl mx-auto">
+                <i data-lucide="clock" class="w-16 h-16 text-gray-400 mx-auto mb-6"></i>
+                <h2 class="text-2xl font-heading font-bold text-gray-900 mb-4">
+                    Roteiro em Processamento
+                </h2>
+                <p class="text-gray-600 mb-8">
+                    Nossa IA está criando seu roteiro personalizado. Isso pode levar alguns minutos.
+                </p>
+                <button onclick="location.reload()" 
+                        class="bg-turquoise text-white px-6 py-3 rounded-lg font-medium">
+                    <i data-lucide="refresh-cw" class="w-5 h-5 mr-2"></i>
+                    Atualizar Página
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-8 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <i data-lucide="map-pin" class="w-6 h-6 text-turquoise"></i>
+                <span class="text-lg font-heading font-bold text-gradient">Travel Planner</span>
+            </div>
+            <p class="text-gray-600 mb-2">Seu companheiro de viagem inteligente</p>
+            <p class="text-sm text-gray-500">
+                Roteiro criado em {{ trip_plan.created_at|format_datetime }} | Código: {{ trip_plan.slug }}
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Print Footer (only visible when printing) -->
+    <div class="hidden print:block text-center py-4 border-t border-gray-200 mt-8">
+        <p class="text-sm text-gray-600">
+            Travel Planner - Roteiro criado em {{ trip_plan.created_at|format_datetime }} | Código: {{ trip_plan.slug }}
+        </p>
+    </div>
+    
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+        
+        // Auto-refresh if no itinerary (every 30 seconds)
+        {% if not trip_plan.itinerary_markdown %}
+        setTimeout(() => {
+            location.reload();
+        }, 30000);
+        {% endif %}
+    </script>
+</body>
+</html>
+

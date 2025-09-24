@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Travel Planner - Planeje sua viagem dos sonhos{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden">
+    <div class="gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center text-white">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6">
+                    🌍 Planeje sua viagem dos sonhos
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">
+                    Crie roteiros personalizados com inteligência artificial. 
+                    Descubra destinos incríveis e tenha experiências inesquecíveis.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{{ url_for('travel.plan_form') }}" 
+                       class="bg-white text-turquoise px-8 py-4 rounded-lg font-heading font-semibold text-lg hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <i data-lucide="map" class="w-5 h-5 inline mr-2"></i>
+                        Criar Meu Roteiro
+                    </a>
+                    <a href="#como-funciona" 
+                       class="border-2 border-white text-white px-8 py-4 rounded-lg font-heading font-semibold text-lg hover:bg-white hover:text-turquoise transition-all duration-300">
+                        <i data-lucide="info" class="w-5 h-5 inline mr-2"></i>
+                        Como Funciona
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 w-20 h-20 bg-white opacity-10 rounded-full"></div>
+        <div class="absolute top-32 right-20 w-16 h-16 bg-white opacity-10 rounded-full"></div>
+        <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-white opacity-10 rounded-full"></div>
+        <div class="absolute bottom-32 right-1/3 w-24 h-24 bg-white opacity-10 rounded-full"></div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
+                ✨ Por que escolher o Travel Planner?
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Nossa inteligência artificial cria roteiros únicos baseados no seu perfil e preferências
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="card p-8 text-center">
+                <div class="w-16 h-16 bg-turquoise bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="brain" class="w-8 h-8 text-turquoise"></i>
+                </div>
+                <h3 class="text-xl font-heading font-semibold text-gray-900 mb-4">
+                    Inteligência Artificial
+                </h3>
+                <p class="text-gray-600">
+                    Roteiros personalizados criados com IA avançada, considerando seus gostos, orçamento e estilo de viagem.
+                </p>
+            </div>
+            
+            <div class="card p-8 text-center">
+                <div class="w-16 h-16 bg-coral bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="clock" class="w-8 h-8 text-coral"></i>
+                </div>
+                <h3 class="text-xl font-heading font-semibold text-gray-900 mb-4">
+                    Rápido e Fácil
+                </h3>
+                <p class="text-gray-600">
+                    Em poucos minutos, tenha um roteiro completo com atrações, restaurantes e dicas culturais.
+                </p>
+            </div>
+            
+            <div class="card p-8 text-center">
+                <div class="w-16 h-16 bg-emerald bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="download" class="w-8 h-8 text-emerald"></i>
+                </div>
+                <h3 class="text-xl font-heading font-semibold text-gray-900 mb-4">
+                    Baixe em PDF
+                </h3>
+                <p class="text-gray-600">
+                    Tenha seu roteiro sempre à mão. Baixe em PDF e compartilhe com seus companheiros de viagem.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works Section -->
+<section id="como-funciona" class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
+                🚀 Como funciona
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Criar seu roteiro perfeito é mais simples do que você imagina
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+                    1
+                </div>
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-3">
+                    Conte-nos sobre sua viagem
+                </h3>
+                <p class="text-gray-600">
+                    Destino, datas, orçamento e seus interesses
+                </p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+                    2
+                </div>
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-3">
+                    IA cria seu roteiro
+                </h3>
+                <p class="text-gray-600">
+                    Nossa inteligência artificial gera um plano personalizado
+                </p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+                    3
+                </div>
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-3">
+                    Receba seu roteiro
+                </h3>
+                <p class="text-gray-600">
+                    Roteiro completo com atrações, restaurantes e dicas
+                </p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+                    4
+                </div>
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-3">
+                    Baixe e compartilhe
+                </h3>
+                <p class="text-gray-600">
+                    PDF pronto para levar na viagem
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-6">
+            🎯 Pronto para sua próxima aventura?
+        </h2>
+        <p class="text-xl text-gray-600 mb-8">
+            Comece agora e descubra como é fácil planejar a viagem perfeita
+        </p>
+        <a href="{{ url_for('travel.plan_form') }}" 
+           class="btn-primary text-white px-10 py-4 rounded-lg font-heading font-semibold text-xl inline-block">
+            <i data-lucide="plane" class="w-6 h-6 inline mr-2"></i>
+            Criar Meu Roteiro Agora
+        </a>
+    </div>
+</section>
+
+<!-- Access Existing Plan Section -->
+<section class="py-16 bg-light-gray">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="card p-8 text-center">
+            <h3 class="text-2xl font-heading font-bold text-gray-900 mb-4">
+                🔗 Já tem um roteiro?
+            </h3>
+            <p class="text-gray-600 mb-6">
+                Digite o código do seu roteiro para acessá-lo
+            </p>
+            <form action="{{ url_for('travel.view_plan', slug='') }}" method="get" class="flex gap-3">
+                <input type="text" 
+                       name="slug" 
+                       placeholder="Digite o código do roteiro" 
+                       class="form-input flex-1"
+                       pattern="[a-zA-Z0-9]{10}"
+                       title="Código deve ter 10 caracteres"
+                       required>
+                <button type="submit" 
+                        class="btn-secondary text-white px-6 py-3 rounded-lg font-medium">
+                    <i data-lucide="search" class="w-5 h-5 inline mr-1"></i>
+                    Buscar
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+    // Handle existing plan form
+    document.querySelector('form[action*="view_plan"]').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const slug = this.querySelector('input[name="slug"]').value.trim();
+        if (slug) {
+            window.location.href = `/plan/${slug}`;
+        }
+    });
+</script>
+{% endblock %}
+

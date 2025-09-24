@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block title %}Criar Roteiro - Travel Planner{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
+            ✈️ Vamos planejar sua viagem!
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Conte-nos sobre seus planos e criaremos um roteiro personalizado para você
+        </p>
+    </div>
+    
+    <!-- Form -->
+    <div class="card p-8">
+        <form method="POST" action="{{ url_for('travel.create_plan') }}" id="travel-form">
+            <!-- Destino -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="map-pin" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Destino
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="destination_city" class="block text-sm font-medium text-gray-700 mb-2">
+                            Cidade de Destino *
+                        </label>
+                        <input type="text" 
+                               id="destination_city" 
+                               name="destination_city" 
+                               class="form-input w-full" 
+                               placeholder="Ex: Paris, Rio de Janeiro, Tóquio"
+                               required>
+                    </div>
+                    
+                    <div>
+                        <label for="destination_country" class="block text-sm font-medium text-gray-700 mb-2">
+                            País (opcional)
+                        </label>
+                        <input type="text" 
+                               id="destination_country" 
+                               name="destination_country" 
+                               class="form-input w-full" 
+                               placeholder="Ex: França, Brasil, Japão">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Datas -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="calendar" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Datas da Viagem
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Chegada *
+                        </label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="date" 
+                                   id="arrival_date" 
+                                   name="arrival_date" 
+                                   class="form-input" 
+                                   required>
+                            <input type="time" 
+                                   id="arrival_time" 
+                                   name="arrival_time" 
+                                   class="form-input" 
+                                   value="12:00"
+                                   required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Partida *
+                        </label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="date" 
+                                   id="departure_date" 
+                                   name="departure_date" 
+                                   class="form-input" 
+                                   required>
+                            <input type="time" 
+                                   id="departure_time" 
+                                   name="departure_time" 
+                                   class="form-input" 
+                                   value="18:00"
+                                   required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tipo de Viagem -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="users" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Tipo de Viagem
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    {% for party_type in party_types %}
+                    <label class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" 
+                               name="party_type" 
+                               value="{{ party_type }}" 
+                               class="radio-custom mr-3"
+                               required>
+                        <span class="font-medium">
+                            {% if party_type == 'solo' %}
+                                🧳 Viajando Sozinho(a)
+                            {% elif party_type == 'couple' %}
+                                💑 Casal
+                            {% elif party_type == 'family' %}
+                                👨‍👩‍👧‍👦 Família
+                            {% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Orçamento -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="dollar-sign" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Orçamento
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    {% for budget in budget_levels %}
+                    <label class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" 
+                               name="budget_level" 
+                               value="{{ budget }}" 
+                               class="radio-custom mr-3"
+                               required>
+                        <span class="font-medium">
+                            {% if budget == 'low' %}
+                                💰 Econômico
+                                <small class="block text-gray-500 mt-1">Até R$ 200/dia</small>
+                            {% elif budget == 'medium' %}
+                                💳 Médio
+                                <small class="block text-gray-500 mt-1">R$ 200-500/dia</small>
+                            {% elif budget == 'high' %}
+                                💎 Alto
+                                <small class="block text-gray-500 mt-1">Acima de R$ 500/dia</small>
+                            {% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Estilos de Viagem -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="heart" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Seus Interesses
+                </h2>
+                <p class="text-gray-600 mb-4">Selecione todos os estilos que combinam com você:</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {% for style in travel_styles %}
+                    <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" 
+                               name="styles" 
+                               value="{{ style }}" 
+                               class="checkbox-custom mr-3">
+                        <span class="font-medium">
+                            {% if style == 'cultural' %}
+                                🏛️ Cultural
+                            {% elif style == 'adventure' %}
+                                🏔️ Aventura
+                            {% elif style == 'gastronomic' %}
+                                🍽️ Gastronômico
+                            {% elif style == 'relax' %}
+                                🧘 Relaxante
+                            {% elif style == 'shopping' %}
+                                🛍️ Compras
+                            {% elif style == 'nightlife' %}
+                                🌃 Vida Noturna
+                            {% elif style == 'religious' %}
+                                ⛪ Religioso
+                            {% elif style == 'family' %}
+                                👨‍👩‍👧‍👦 Familiar
+                            {% elif style == 'romantic' %}
+                                💕 Romântico
+                            {% elif style == 'eco' %}
+                                🌿 Ecoturismo
+                            {% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <div id="styles-error" class="text-red-600 text-sm mt-2 hidden">
+                    Selecione pelo menos um estilo de viagem
+                </div>
+            </div>
+            
+            <!-- Ritmo de Viagem -->
+            <div class="mb-8">
+                <h2 class="text-xl font-heading font-semibold text-gray-900 mb-6 flex items-center">
+                    <i data-lucide="zap" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Ritmo de Viagem
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    {% for pace in travel_paces %}
+                    <label class="card p-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" 
+                               name="travel_pace" 
+                               value="{{ pace }}" 
+                               class="radio-custom mr-3"
+                               required>
+                        <span class="font-medium">
+                            {% if pace == 'intense' %}
+                                ⚡ Intenso
+                                <small class="block text-gray-500 mt-1">Muitas atividades por dia</small>
+                            {% elif pace == 'moderate' %}
+                                🚶 Moderado
+                                <small class="block text-gray-500 mt-1">Equilibrio entre atividades e descanso</small>
+                            {% elif pace == 'relax' %}
+                                🛋️ Relaxante
+                                <small class="block text-gray-500 mt-1">Poucas atividades, mais tempo livre</small>
+                            {% endif %}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button type="submit" 
+                        id="submit-btn"
+                        class="btn-primary text-white px-12 py-4 rounded-lg font-heading font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span id="submit-text">
+                        <i data-lucide="sparkles" class="w-5 h-5 inline mr-2"></i>
+                        Gerar Meu Roteiro
+                    </span>
+                    <span id="loading-text" class="hidden">
+                        <i data-lucide="loader-2" class="w-5 h-5 inline mr-2 animate-spin"></i>
+                        Criando seu roteiro...
+                    </span>
+                </button>
+                
+                <p class="text-sm text-gray-500 mt-4">
+                    ⏱️ Isso pode levar alguns minutos. Nossa IA está trabalhando para criar o roteiro perfeito!
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('travel-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const loadingText = document.getElementById('loading-text');
+        const stylesError = document.getElementById('styles-error');
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('arrival_date').min = today;
+        document.getElementById('departure_date').min = today;
+        
+        // Update departure date minimum when arrival date changes
+        document.getElementById('arrival_date').addEventListener('change', function() {
+            const arrivalDate = this.value;
+            const departureInput = document.getElementById('departure_date');
+            departureInput.min = arrivalDate;
+            
+            // If departure is before arrival, clear it
+            if (departureInput.value && departureInput.value <= arrivalDate) {
+                departureInput.value = '';
+            }
+        });
+        
+        // Validate styles selection
+        function validateStyles() {
+            const checkedStyles = document.querySelectorAll('input[name="styles"]:checked');
+            if (checkedStyles.length === 0) {
+                stylesError.classList.remove('hidden');
+                return false;
+            } else {
+                stylesError.classList.add('hidden');
+                return true;
+            }
+        }
+        
+        // Add event listeners to style checkboxes
+        document.querySelectorAll('input[name="styles"]').forEach(checkbox => {
+            checkbox.addEventListener('change', validateStyles);
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate styles
+            if (!validateStyles()) {
+                document.querySelector('input[name="styles"]').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                return;
+            }
+            
+            // Validate dates
+            const arrivalDate = new Date(document.getElementById('arrival_date').value + ' ' + document.getElementById('arrival_time').value);
+            const departureDate = new Date(document.getElementById('departure_date').value + ' ' + document.getElementById('departure_time').value);
+            
+            if (departureDate <= arrivalDate) {
+                alert('A data de partida deve ser posterior à data de chegada.');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.classList.add('hidden');
+            loadingText.classList.remove('hidden');
+            
+            // Submit form
+            this.submit();
+        });
+        
+        // Auto-fill country based on city (simple examples)
+        const cityCountryMap = {
+            'paris': 'França',
+            'londres': 'Reino Unido',
+            'london': 'Reino Unido',
+            'nova york': 'Estados Unidos',
+            'new york': 'Estados Unidos',
+            'tóquio': 'Japão',
+            'tokyo': 'Japão',
+            'roma': 'Itália',
+            'rome': 'Itália',
+            'barcelona': 'Espanha',
+            'madrid': 'Espanha',
+            'amsterdam': 'Holanda',
+            'berlim': 'Alemanha',
+            'berlin': 'Alemanha',
+            'rio de janeiro': 'Brasil',
+            'são paulo': 'Brasil',
+            'salvador': 'Brasil',
+            'buenos aires': 'Argentina',
+            'lisboa': 'Portugal',
+            'porto': 'Portugal'
+        };
+        
+        document.getElementById('destination_city').addEventListener('blur', function() {
+            const city = this.value.toLowerCase().trim();
+            const countryInput = document.getElementById('destination_country');
+            
+            if (cityCountryMap[city] && !countryInput.value) {
+                countryInput.value = cityCountryMap[city];
+            }
+        });
+    });
+</script>
+{% endblock %}
+

@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Roteiro para {{ trip_plan.destination_city }} - Travel Planner{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
+            🌍 Seu Roteiro para {{ trip_plan.destination_city }}
+            {% if trip_plan.destination_country %}, {{ trip_plan.destination_country }}{% endif %}
+        </h1>
+        
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-600 mb-6">
+            <span class="flex items-center">
+                <i data-lucide="calendar" class="w-4 h-4 mr-1"></i>
+                {{ trip_plan.arrival_datetime|format_datetime('%d/%m/%Y') }} a {{ trip_plan.departure_datetime|format_datetime('%d/%m/%Y') }}
+            </span>
+            <span class="flex items-center">
+                <i data-lucide="users" class="w-4 h-4 mr-1"></i>
+                {{ trip_plan.party_type|translate_party_type }}
+            </span>
+            <span class="flex items-center">
+                <i data-lucide="dollar-sign" class="w-4 h-4 mr-1"></i>
+                Orçamento {{ trip_plan.budget_level|translate_budget }}
+            </span>
+            <span class="flex items-center">
+                <i data-lucide="zap" class="w-4 h-4 mr-1"></i>
+                Ritmo {{ trip_plan.travel_pace|translate_pace }}
+            </span>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            {% for style in trip_plan.get_styles_list() %}
+            <span class="bg-turquoise bg-opacity-10 text-turquoise px-3 py-1 rounded-full text-sm font-medium">
+                {% if style == 'cultural' %}🏛️ Cultural
+                {% elif style == 'adventure' %}🏔️ Aventura
+                {% elif style == 'gastronomic' %}🍽️ Gastronômico
+                {% elif style == 'relax' %}🧘 Relaxante
+                {% elif style == 'shopping' %}🛍️ Compras
+                {% elif style == 'nightlife' %}🌃 Vida Noturna
+                {% elif style == 'religious' %}⛪ Religioso
+                {% elif style == 'family' %}👨‍👩‍👧‍👦 Familiar
+                {% elif style == 'romantic' %}💕 Romântico
+                {% elif style == 'eco' %}🌿 Ecoturismo
+                {% else %}{{ style }}
+                {% endif %}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <button onclick="copyShareLink()" 
+                class="btn-secondary text-white px-6 py-3 rounded-lg font-medium flex items-center justify-center">
+            <i data-lucide="share-2" class="w-5 h-5 mr-2"></i>
+            Compartilhar Roteiro
+        </button>
+        
+        <a href="{{ url_for('travel.download_pdf', slug=trip_plan.slug) }}" 
+           class="btn-primary text-white px-6 py-3 rounded-lg font-medium flex items-center justify-center">
+            <i data-lucide="download" class="w-5 h-5 mr-2"></i>
+            Baixar PDF
+        </a>
+        
+        <a href="{{ url_for('travel.plan_form') }}" 
+           class="border-2 border-turquoise text-turquoise px-6 py-3 rounded-lg font-medium flex items-center justify-center hover:bg-turquoise hover:text-white transition-colors">
+            <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+            Criar Novo Roteiro
+        </a>
+    </div>
+    
+    {% if trip_plan.itinerary_markdown %}
+    <!-- Itinerary Content -->
+    <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+            <div class="card p-8">
+                <div class="prose prose-lg max-w-none">
+                    {{ trip_plan.itinerary_markdown|markdown|safe }}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <!-- Trip Info Card -->
+            <div class="card p-6 mb-6 sticky top-24">
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="info" class="w-5 h-5 mr-2 text-turquoise"></i>
+                    Informações da Viagem
+                </h3>
+                
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Chegada:</span>
+                        <span class="font-medium">{{ trip_plan.arrival_datetime|format_datetime }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Partida:</span>
+                        <span class="font-medium">{{ trip_plan.departure_datetime|format_datetime }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Duração:</span>
+                        <span class="font-medium">{{ trip_plan.get_duration_days() }} dia(s)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Código:</span>
+                        <span class="font-mono font-medium text-turquoise">{{ trip_plan.slug }}</span>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-gray-100">
+                    <p class="text-xs text-gray-500 text-center">
+                        Roteiro criado em {{ trip_plan.created_at|format_datetime }}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Checklist Card -->
+            {% if trip_plan.checklist_markdown %}
+            <div class="card p-6">
+                <h3 class="text-lg font-heading font-semibold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="check-square" class="w-5 h-5 mr-2 text-emerald"></i>
+                    Checklist de Viagem
+                </h3>
+                
+                <div class="prose prose-sm max-w-none">
+                    {{ trip_plan.checklist_markdown|markdown|safe }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% else %}
+    <!-- No Itinerary -->
+    <div class="text-center py-16">
+        <div class="card p-12 max-w-2xl mx-auto">
+            <i data-lucide="clock" class="w-16 h-16 text-gray-400 mx-auto mb-6"></i>
+            <h2 class="text-2xl font-heading font-bold text-gray-900 mb-4">
+                Roteiro em Processamento
+            </h2>
+            <p class="text-gray-600 mb-8">
+                Nossa IA está criando seu roteiro personalizado. Isso pode levar alguns minutos.
+            </p>
+            <button onclick="location.reload()" 
+                    class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                <i data-lucide="refresh-cw" class="w-5 h-5 mr-2"></i>
+                Atualizar Página
+            </button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Share Modal -->
+<div id="share-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-heading font-semibold text-gray-900">
+                Compartilhar Roteiro
+            </h3>
+            <button onclick="closeShareModal()" class="text-gray-400 hover:text-gray-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <p class="text-gray-600 mb-4">
+            Compartilhe este link para que outras pessoas possam ver seu roteiro:
+        </p>
+        
+        <div class="flex gap-2 mb-4">
+            <input type="text" 
+                   id="share-link" 
+                   class="form-input flex-1" 
+                   readonly
+                   value="{{ request.url_root }}plan/{{ trip_plan.slug }}/public">
+            <button onclick="copyToClipboard()" 
+                    class="btn-primary text-white px-4 py-2 rounded-lg">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+        </div>
+        
+        <div class="text-center">
+            <p class="text-sm text-gray-500 mb-4">
+                Código do roteiro: <span class="font-mono font-medium">{{ trip_plan.slug }}</span>
+            </p>
+            
+            <div class="flex gap-2 justify-center">
+                <button onclick="closeShareModal()" 
+                        class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function copyShareLink() {
+        document.getElementById('share-modal').classList.remove('hidden');
+    }
+    
+    function closeShareModal() {
+        document.getElementById('share-modal').classList.add('hidden');
+    }
+    
+    function copyToClipboard() {
+        const shareLink = document.getElementById('share-link');
+        shareLink.select();
+        shareLink.setSelectionRange(0, 99999); // For mobile devices
+        
+        try {
+            document.execCommand('copy');
+            
+            // Show success feedback
+            const button = event.target.closest('button');
+            const originalContent = button.innerHTML;
+            button.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+            button.classList.remove('btn-primary');
+            button.classList.add('bg-emerald', 'text-white');
+            
+            setTimeout(() => {
+                button.innerHTML = originalContent;
+                button.classList.remove('bg-emerald');
+                button.classList.add('btn-primary');
+                lucide.createIcons();
+            }, 2000);
+            
+        } catch (err) {
+            console.error('Erro ao copiar link:', err);
+            alert('Erro ao copiar link. Tente selecionar e copiar manualmente.');
+        }
+    }
+    
+    // Close modal when clicking outside
+    document.getElementById('share-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeShareModal();
+        }
+    });
+    
+    // Auto-refresh if no itinerary (every 30 seconds)
+    {% if not trip_plan.itinerary_markdown %}
+    setTimeout(() => {
+        location.reload();
+    }, 30000);
+    {% endif %}
+</script>
+{% endblock %}
+
